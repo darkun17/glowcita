@@ -1,0 +1,346 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── RESET ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body { background: #111318; color: #F0EAD6; font-family: 'Inter', sans-serif; min-height: 100vh; }
+
+/* ── VARIABLES ───────────────────────────────────────────────────────────── */
+:root {
+  /* Fondos — CAMBIO 1: negro plano → gris pizarra con profundidad */
+  --bg:        #111318;
+  --bg2:       #0C0E12;
+  --card:      #1C1F26;
+  --card2:     #222630;
+  --border:    #2A2F3A;
+  --border2:   #353C4A;
+
+  /* Texto */
+  --tx:        #F0EAD6;
+  --tm:        #8A8A9A;
+  --ts:        #4A4A5A;
+
+  /* Marca — dorado original, sin tocar */
+  --gold:      #C9A84C;
+  --gold-l:    #E8C96D;
+  --gold-bg:   rgba(201,168,76,.10);
+  --gold-border: rgba(201,168,76,.25);
+
+  /* CAMBIO 2: coral solo para CTAs primarios — el resto sigue dorado */
+  --coral:     #E07055;
+  --coral-l:   #F08870;
+  --coral-bg:  rgba(224,112,85,.10);
+
+  /* Estados */
+  --green:     #3DBE82;
+  --green-bg:  rgba(61,190,130,.10);
+  --red:       #E05555;
+  --red-bg:    rgba(224,85,85,.10);
+  --blue:      #5A9CF5;
+  --blue-bg:   rgba(90,156,245,.10);
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.35);
+  --shadow:    0 4px 20px rgba(0,0,0,.45);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,.55);
+
+  --radius:    14px;
+  --radius-sm: 9px;
+}
+
+/* Alias dark-mode para BusinessApp/MasterApp (no cambian nada) */
+.dark-mode { background: #111318; color: #F0EAD6; }
+
+/* ── TIPOGRAFÍA ───────────────────────────────────────────────────────────── */
+.serif { font-family: 'Cormorant Garamond', serif; }
+h1,h2,h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; color: var(--tx); }
+
+/* ── BOTONES ─────────────────────────────────────────────────────────────── */
+.btn {
+  padding: 11px 22px; border: none; border-radius: 50px;
+  font-weight: 600; cursor: pointer; font-size: 14px;
+  transition: all .2s; font-family: inherit; letter-spacing: .2px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* CAMBIO 3: btn-primary = coral para "Reservar" y CTAs de acción */
+.btn-primary {
+  background: linear-gradient(135deg, var(--coral), var(--coral-l));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(224,112,85,.30);
+}
+.btn-primary:hover  { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(224,112,85,.45); }
+.btn-primary:active { transform: translateY(0); }
+
+/* btn-gold = dorado para acciones de marca/premium */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-l));
+  color: #111318;
+  box-shadow: 0 4px 14px rgba(201,168,76,.25);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,.38); }
+
+.btn-outline {
+  background: transparent; color: var(--gold);
+  border: 1.5px solid var(--gold-border);
+}
+.btn-outline:hover { background: var(--gold-bg); border-color: var(--gold); }
+
+.btn-danger {
+  background: var(--red-bg); color: var(--red);
+  border: 1px solid rgba(224,85,85,.2);
+}
+.btn-danger:hover { background: rgba(224,85,85,.18); }
+
+.btn-wa {
+  background: #25D366; color: white; border: none;
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+}
+.btn-wa:hover { background: #1ebe5d; transform: translateY(-1px); }
+
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+.btn-sm   { padding: 6px 16px; font-size: 12px; border-radius: 50px; }
+.btn-full { width: 100%; }
+
+/* ── CARDS ───────────────────────────────────────────────────────────────── */
+/* CAMBIO 4: cards con fondo pizarra en lugar de negro plano + hover mejorado */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: border .2s, box-shadow .2s, transform .2s;
+}
+.card:hover {
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+/* CAMBIO 5: card seleccionada usa coral en lugar de dorado para diferenciarse */
+.card-sel {
+  border-color: var(--coral) !important;
+  background: var(--coral-bg) !important;
+  box-shadow: 0 0 0 3px rgba(224,112,85,.12) !important;
+}
+.card-p { padding: 16px; }
+
+/* ── FORMULARIOS ─────────────────────────────────────────────────────────── */
+.input, input:not([type=range]):not([type=checkbox]),
+select, textarea {
+  background: var(--card2);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius-sm);
+  color: var(--tx);
+  padding: 11px 14px; font-size: 14px; outline: none;
+  width: 100%; font-family: inherit;
+  transition: border .2s, box-shadow .2s;
+}
+/* CAMBIO 6: foco en inputs con coral para coherencia con CTAs */
+input:focus, select:focus, textarea:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(224,112,85,.12);
+}
+input::placeholder, textarea::placeholder { color: var(--ts); }
+label {
+  color: var(--tm); font-size: 11px; font-weight: 600;
+  display: block; margin-bottom: 5px; letter-spacing: .5px; text-transform: uppercase;
+}
+.form-group { margin-bottom: 16px; }
+.form-row   { display: grid; gap: 14px; }
+.form-row-2 { grid-template-columns: 1fr 1fr; }
+.form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* ── TAGS & BADGES ───────────────────────────────────────────────────────── */
+.tag {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: .3px;
+  background: var(--gold-bg); color: var(--gold);
+  border: 1px solid var(--gold-border);
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+}
+.badge-gold  { background: var(--gold-bg);  color: var(--gold); }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-red   { background: var(--red-bg);   color: var(--red); }
+.badge-blue  { background: var(--blue-bg);  color: var(--blue); }
+.badge-coral { background: var(--coral-bg); color: var(--coral); }
+
+/* ── LAYOUT ───────────────────────────────────────────────────────────────── */
+.page      { padding: 20px 16px 0; max-width: 480px; margin: 0 auto; padding-bottom: 88px; min-height: 100vh; }
+.page-wide { padding: 28px 32px; min-height: 100vh; }
+
+.section-title {
+  color: var(--gold); font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+}
+.page-header    { margin-bottom: 22px; }
+.page-header h2 { font-size: 26px; color: var(--tx); font-family: 'Cormorant Garamond', serif; }
+.page-header p  { color: var(--tm); font-size: 13px; margin-top: 3px; }
+
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-center  { display: flex; align-items: center; }
+.gap-8  { gap: 8px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; }
+.stack  { display: flex; flex-direction: column; }
+.stack-8  { gap: 8px; } .stack-12 { gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+
+/* ── KPI BOX ─────────────────────────────────────────────────────────────── */
+.kpi {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+  transition: all .2s;
+}
+.kpi:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: var(--gold-border); }
+.kpi-val   { color: var(--gold); font-weight: 700; font-size: 26px; margin-bottom: 4px; }
+.kpi-label { color: var(--tm); font-size: 12px; font-weight: 500; }
+.kpi-sub   { color: var(--ts); font-size: 11px; margin-top: 3px; }
+
+/* ── TAB BAR ─────────────────────────────────────────────────────────────── */
+/* CAMBIO 7: tab bar con blur para profundidad */
+.tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: rgba(17,19,24,.92);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  display: flex; z-index: 200; padding: 8px 0 14px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.4);
+}
+.tab-item {
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; gap:3px; cursor:pointer;
+  padding:4px 0; transition:all .2s;
+}
+.tab-item span { font-size: 20px; }
+.tab-item .tab-label {
+  font-size: 9px; letter-spacing: .5px; font-weight: 700;
+  color: var(--ts); text-transform: uppercase;
+}
+/* CAMBIO 8: tab activo con coral en lugar de dorado */
+.tab-item.active .tab-label { color: var(--coral); }
+.tab-item.active span { filter: drop-shadow(0 2px 6px rgba(224,112,85,.5)); }
+
+/* ── SIDEBAR ─────────────────────────────────────────────────────────────── */
+.sidebar {
+  width: 210px; background: #0C0E12;
+  border-right: 1px solid var(--border);
+  min-height: 100vh; padding: 20px 0;
+  position: fixed; left: 0; top: 0;
+  display: flex; flex-direction: column;
+}
+.sidebar-main { margin-left: 210px; flex: 1; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 20px;
+  cursor: pointer; font-size: 13px; color: var(--tm);
+  border-left: 3px solid transparent; transition: all .15s; white-space: nowrap;
+}
+.nav-item:hover  { color: var(--tx); background: rgba(255,255,255,.03); }
+.nav-item.active { color: var(--gold); border-left-color: var(--gold); background: var(--gold-bg); }
+
+/* ── TIMELINE ────────────────────────────────────────────────────────────── */
+.timeline { position: relative; padding-left: 44px; }
+.timeline::before { content:''; position:absolute; left:15px; top:0; bottom:0; width:2px; background:var(--border); }
+.timeline-item { position: relative; margin-bottom: 14px; }
+.timeline-dot  { position:absolute; left:-30px; top:14px; width:12px; height:12px; border-radius:50%; border:2px solid var(--bg); z-index:1; }
+
+/* ── PROGRESS BAR ────────────────────────────────────────────────────────── */
+.progress-bar  { height: 5px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width .4s ease; }
+
+/* ── HORA SLOT ───────────────────────────────────────────────────────────── */
+/* CAMBIO 9: slots con fondo pizarra, hover y selección con coral */
+.slot {
+  border: 1.5px solid var(--border2); border-radius: var(--radius-sm);
+  padding: 9px; text-align: center; cursor: pointer; font-size: 13px;
+  color: var(--tx); background: var(--card2); transition: all .15s; font-weight: 500;
+}
+.slot:hover    { border-color: var(--coral); color: var(--coral); background: var(--coral-bg); }
+.slot.selected {
+  background: var(--coral); color: #fff; font-weight: 700;
+  border-color: var(--coral); box-shadow: 0 2px 10px rgba(224,112,85,.4);
+}
+.slot.unavailable { opacity: .3; cursor: not-allowed; text-decoration: line-through; }
+
+/* ── DÍA SELECTOR ────────────────────────────────────────────────────────── */
+.day-btn {
+  flex:1; padding:10px 4px; border-radius:var(--radius-sm);
+  border:1.5px solid var(--border2); background:var(--card2);
+  color:var(--tm); font-size:12px; cursor:pointer;
+  text-align:center; transition:all .15s; font-family:inherit;
+}
+.day-btn:hover  { border-color: var(--coral); color: var(--coral); }
+.day-btn.active { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 700; }
+
+/* ── TOGGLE ──────────────────────────────────────────────────────────────── */
+.toggle {
+  width:44px; height:24px; background:var(--border2); border-radius:12px;
+  cursor:pointer; position:relative; transition:background .2s; border:none; flex-shrink:0;
+}
+.toggle.on { background: var(--green); }
+.toggle::after {
+  content:''; position:absolute; width:18px; height:18px; background:white;
+  border-radius:50%; top:3px; left:3px; transition:left .2s; box-shadow:0 1px 4px rgba(0,0,0,.3);
+}
+.toggle.on::after { left: 23px; }
+
+/* ── UPLOAD ZONE ─────────────────────────────────────────────────────────── */
+.upload-zone {
+  border: 2px dashed var(--border2); border-radius: var(--radius);
+  padding: 28px; text-align: center; cursor: pointer; transition: all .2s;
+  background: var(--card2);
+}
+.upload-zone:hover { border-color: var(--gold); background: var(--gold-bg); }
+
+/* ── INFO BOX ────────────────────────────────────────────────────────────── */
+.info-box {
+  padding: 12px 14px; background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm); font-size: 12px; color: var(--tm);
+}
+
+/* ── TABLA ───────────────────────────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; }
+th {
+  color: var(--tm); font-size: 11px; font-weight: 700; text-align: left;
+  padding: 10px 14px; border-bottom: 2px solid var(--border);
+  letter-spacing: .5px; text-transform: uppercase;
+}
+td { padding: 13px 14px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--tx); vertical-align: middle; }
+tr:hover td { background: var(--card2); }
+
+/* ── SCROLLBAR ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tm); }
+
+/* ── ANIMACIONES ─────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.fade-in { animation: fadeInUp .25s ease forwards; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: repeat(3,1fr); }
+  .page-wide { padding: 16px; }
+}
+
+/* ── HERO GRADIENT (login) ───────────────────────────────────────────────── */
+.hero-bg {
+  background: radial-gradient(ellipse at top,    #1F1A0E 0%, #111318 45%),
+              radial-gradient(ellipse at bottom,  #0C1018 0%, #111318 60%);
+}
+.glow-text {
+  background: linear-gradient(135deg, #C9A84C, #E8C96D, #F5D78E);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
